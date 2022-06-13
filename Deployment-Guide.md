@@ -89,7 +89,7 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 4. Clicking on the See all link will take you to following page where you can click on import button
 
-![Import App](assets/DeployApp-ImportApp-4a.png)
+![Import App](assets/DeployApp-ImportApp-4A.png)
 
 6. From the Select a file pane, select **browse** and navigate to the location where you downloaded the solution in Step 1.
 
