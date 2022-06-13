@@ -2,9 +2,8 @@
   - [Prerequisites](#prerequisites)
   - [Deployment Steps](#Deployment-Steps)
     - [Create a Team](#1-create-a-team)
-    - [Add Power Apps to the Team](#2-add-power-apps-to-the-team)
-    - [Import the Solution to Teams Dataverse](#3-import-the-solution-to-teams-dataverse)
-    - [Import the Flows to Teams Dataverse](#4-import-the-flows-to-teams-dataverse)
+    - [Import the Solution to Teams Dataverse](#2-import-the-solution-to-teams-dataverse)
+    - [Import the Flows to Teams Dataverse](#3-import-the-flows-to-teams-dataverse)
     - [Configuration Settings](##-4-Configuration-Settings)
   - [Troubleshooting](#6-troubleshooting)
 
