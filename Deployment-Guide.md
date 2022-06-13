@@ -186,6 +186,28 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 ## 5. Configuration Settings
 
-1. There are 2 configuration tables that need updated in order to run the Help Desk application. 
+There are 2 configuration tables that need updated in order to run the Help Desk application.
+
+### 6. Updating the deeplink value 
+
+In the HD_Ticket_Settings_01S table add a row for DeepLink in Teams. This is required for DeepLink from Teams post to ticket within the Help Desk application.
+
+1. Create the deeplink value by copying the link from Teams under the published tab by selecting **copy link to tab**. 
+
+![Get link](assets/UpdateTable-DeepLink-1.png)
+
+2. Paste the link in Notepad.
+
+3. Replace the word null in url with value **%22TicketID%22** This value is case sensitive so make sure you are using the correct value.
+
+4. Copy deeplink value from Notepad and update HD_Ticket_Settings_01S by opening table in PowerApps and updating the value.
+
+![Get link](assets/UpdateTable-DeepLink-3.png)
+
+If the value column is not visible click on the Add column button and select Value.
+
+![Add column](assets/UpdateTable-DeepLink-4.png)
+
+![Update values](assets/UpdateTable-DeepLink-2.png)
 
 ## 6. Troubleshooting
