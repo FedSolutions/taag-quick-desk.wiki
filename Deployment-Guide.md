@@ -210,6 +210,20 @@ If the value column is not visible click on the Add column button and select Val
 
 ![Update values](assets/UpdateTable-DeepLink-2.png)
 
+### 6. Configure clean up Flow (Optional)
+
+1. In the HD_Ticket_Settings_01S table add a row for PurgeDays. Enter the numbers of days of data you would like to keep in Help Desk application. The HelpDeskCleanup Flow is schedule to    delete all tickets with a **Closed** status older than days specified in PurgeDays record. 
+
+![Add row](assets/UpdateTable-PurgeData-1.png)
+
+2. Edit the HelpDeskCleanUp Flow and set the reoccurrence to desired schedule. 
+
+![Update Schedule](assets/UpdateTable-PurgeData-2.png)
+
+3. To schedule the Flow make sure its turn on. 
+
+![Enable Flow](assets/UpdateTable-PurgeData-3.png)
+
 ## 6. Configure PowerBI report
 
 ## 7. Troubleshooting
