@@ -135,19 +135,19 @@ Select desired channel to publish app. Once publish is complete you should see H
 
 ![Add SPO Column](assets/DeployApp-ImportApp-12.png)
 
-14. Update the Flow used for attachment and change site url to proper SharePoint Team site. Browse PowerApps app within Teams and select the Team you deployed Help Desk app.
+16. Update the Flow used for attachment and change site url to proper SharePoint Team site. Browse PowerApps app within Teams and select the Team you deployed Help Desk app.
 
 ![Update Flow](assets/DeployApp-ImportApp-8.png)
 
-15. Click on cloud Flows and select the HelpDesk-UploadMultipleFilesToLibrary Flow and edit the Flow.
+17. Click on cloud Flows and select the HelpDesk-UploadMultipleFilesToLibrary Flow and edit the Flow.
 
 ![Change Url](assets/DeployApp-ImportApp-9.png)
 
-16. Change destination of SharePoint site by select new site url from the dropdown and republish the Flow. Update the library name to Documents.
+18. Change destination of SharePoint site by select new site url from the dropdown and republish the Flow. Update the library name to Documents.
 
 ![Update Url](assets/DeployApp-ImportApp-10.png)
 
-17. Click on the save button to republish the Flow.
+19. Click on the save button to republish the Flow.
 
 ![Update Url](assets/DeployApp-ImportApp-13.png)
 
@@ -192,7 +192,7 @@ There are 2 configuration tables that need updated in order to run the Help Desk
 
 In the HD_Ticket_Settings_01S table add a row for DeepLink in Teams. This is required for DeepLink from Teams post to ticket within the Help Desk application.
 
-1. Create the deeplink value by copying the link from Teams under the published tab by selecting **copy link to tab**. 
+1. Create the deeplink value by copying the link from Teams under the published tab by selecting **copy link to tab**.
 
 ![Get link](assets/UpdateTable-DeepLink-1.png)
 
