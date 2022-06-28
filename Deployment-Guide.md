@@ -5,10 +5,10 @@
     - [Import the Solution to Teams Dataverse](#2-import-the-solution-to-teams-dataverse)
     - [Import the Admin app solution to Teams Dataverse](#3-import-admin-configuration-app)
     - [Import the Flows to Teams Dataverse](#4-import-the-flows-to-teams-dataverse)
-    - [Configuration Settings](##-5-Configuration-Settings)
-    - [Configuration deeplinks](##-6-Configuring-the-deeplink-value)
-    - [Configuration optional cleanup Flow](##-7-Configure-clean-up-Flow-(Optional))
-    - [Configuration PowerBI report](##-8-Configure-PowerBI-report)
+    - [Configuration Settings](##-5-configuration-settings)
+    - [Configuration deeplinks](##-6-configuring-the-deeplink-value)
+    - [Configuration optional cleanup Flow](##-7-configure-clean-up-flow-(optional))
+    - [Configuration PowerBI report](##-8-configure-powerBI-report)
   - [Troubleshooting](#9-troubleshooting)
 
 - - -
