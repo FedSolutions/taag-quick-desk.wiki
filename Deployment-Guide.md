@@ -5,10 +5,9 @@
     - [Import the Solution to Teams Dataverse](#2-import-the-solution-to-teams-dataverse)
     - [Import the Admin app solution to Teams Dataverse](#3-import-admin-configuration-app)
     - [Import the Flows to Teams Dataverse](#4-import-the-flows-to-teams-dataverse)
-    - [Configuration Settings](##-5-configuration-settings)
-    - [Configuration deeplinks](##-6-configuring-the-deeplink-value)
-    - [Configuration optional cleanup Flow](##-7-configure-clean-up-flow-(optional))
-    - [Configuration PowerBI report](##-8-configure-powerBI-report)
+    - [Configuration Settings](#5-configuration-settings)
+    - [Configuration optional cleanup Flow](#7-configure-cleanup-flow)
+    - [Configuration PowerBI report](#8-configure-powerBI-report)
   - [Troubleshooting](#9-troubleshooting)
 
 - - -
@@ -217,7 +216,7 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 ## 5. Configuration Settings
 
-There are 2 configuration tables that need updated in order to run the Help Desk application.
+There are configuration tables that need updated in order to run the Help Desk application. Setting up the deep linking is a manual process. The other configuration settings can be updated with the admin app. 
 
 ### 6. Configuring the deeplink value
 
@@ -241,17 +240,19 @@ If the value column is not visible click on the Add column button and select Val
 
 ![Update values](assets/UpdateTable-DeepLink-2.png)
 
-### 7. Configure clean up Flow (Optional)
+## 7. Configure cleanup Flow
 
-1. In the HD_Ticket_Settings_01S table add a row for PurgeDays. Enter the numbers of days of data you would like to keep in Help Desk application. The HelpDeskCleanup Flow is schedule to    delete all tickets with a **Closed** status older than days specified in PurgeDays record. 
+This Flow is optional to deploy and designed to purge data from the Help Desk ticket and comments dataverse tables to conserve space. You may want to take a [backup](https://docs.microsoft.com/en-us/power-platform/admin/backup-restore-environments) or [export] old data prior to running this Flow. 
+
+1. In the HD_Ticket_Settings_01S table add a row for PurgeDays. Enter the numbers of days of data you would like to keep in Help Desk application. The HelpDeskCleanup Flow is schedule to delete all tickets with a **Closed** status older than days specified in PurgeDays record.
 
 ![Add row](assets/UpdateTable-PurgeData-1.png)
 
-2. Edit the HelpDeskCleanUp Flow and set the reoccurrence to desired schedule. 
+2. Edit the HelpDeskCleanUp Flow and set the reoccurrence to desired schedule. You could also change this trigger to be manually invoked instead of scheduled.  
 
 ![Update Schedule](assets/UpdateTable-PurgeData-2.png)
 
-3. To schedule the Flow make sure its turn on. 
+3. To schedule the Flow make sure its turn on.
 
 ![Enable Flow](assets/UpdateTable-PurgeData-3.png)
 
