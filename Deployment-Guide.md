@@ -3,9 +3,13 @@
   - [Deployment Steps](#Deployment-Steps)
     - [Create a Team](#1-create-a-team)
     - [Import the Solution to Teams Dataverse](#2-import-the-solution-to-teams-dataverse)
-    - [Import the Flows to Teams Dataverse](#3-import-the-flows-to-teams-dataverse)
-    - [Configuration Settings](##-4-Configuration-Settings)
-  - [Troubleshooting](#6-troubleshooting)
+    - [Import the Admin app solution to Teams Dataverse](#3-import-admin-configuration-app)
+    - [Import the Flows to Teams Dataverse](#4-import-the-flows-to-teams-dataverse)
+    - [Configuration Settings](##-5-Configuration-Settings)
+    - [Configuration deeplinks](##-6-Configuring-the-deeplink-value)
+    - [Configuration optional cleanup Flow](##-7-Configure-clean-up-Flow-(Optional))
+    - [Configuration PowerBI report](##-8-Configure-PowerBI-report)
+  - [Troubleshooting](#9-troubleshooting)
 
 - - -
 
@@ -72,7 +76,7 @@ NOTE: Add names, distribution list(s), or security group(s). You can always add/
 
 ## 2. Import the Solution to Teams Dataverse
 
-1. Download the solution from the FedSolutions repository here: [Help Desk](https://github.com/microsoft/mwx-teams-vaccine-attestation/blob/main/Solutions/Vaccine%20App%20-%20v1.10.zip)
+1. Download the solution from the FedSolutions repository here: [Help Desk](https://github.com/FedSolutions/helpdesk)
 
 2. From the side-rail, select **Power Apps**.
 NOTE: if you do not see Power Apps in the side-rail, click on Apps and search for Power Apps. Click **Add** (or **Open** if previously added).
@@ -151,7 +155,34 @@ Select desired channel to publish app. Once publish is complete you should see H
 
 ![Update Url](assets/DeployApp-ImportApp-13.png)
 
-## 3. Import the Flows to Teams Dataverse
+## 3. Import Admin Configuration App
+
+1. Download the admin app solution from the FedSolutions repository here: [Microsoft FedSolutions Help Desk](https://github.com/FedSolutions/helpdesk)
+
+2. From the side-rail, select **Power Apps**.
+NOTE: if you do not see Power Apps in the side-rail, click on Apps and search for Power Apps. Click **Add** (or **Open** if previously added).
+
+![Select App](assets/DeployApp-ImportApp-0.png)
+
+3. From the **Build** tab, select the appropriate team and click **See All** link at bottom.
+
+![Select App](assets/DeployApp-ImportApp-1A.png)
+
+4. Clicking on the See all link will take you to following page where you can click on import button
+
+![Import App](assets/DeployApp-ImportApp-4A.png)
+
+6. From the Select a file pane, select **browse** and navigate to the location where you downloaded the solution in Step 1.
+
+![Browse](assets/DeployConfigApp-1.png)
+
+7. Select **Next**.
+
+![Next](assets/DeployConfigApp-2.png)
+
+8. Click on the **Import** button. 
+
+## 4. Import the Flows to Teams Dataverse
 
 1. Download the solution from the FedSolutions repository here: [Microsoft FedSolutions Help Desk](https://github.com/FedSolutions/helpdesk)
 
@@ -184,11 +215,11 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 ![Next](assets/Deploy-ImportFlow-4.png)
 
-## 4. Configuration Settings
+## 5. Configuration Settings
 
 There are 2 configuration tables that need updated in order to run the Help Desk application.
 
-### 5. Updating the deeplink value
+### 6. Configuring the deeplink value
 
 In the HD_Ticket_Settings_01S table add a row for DeepLink in Teams. This is required for DeepLink from Teams post to ticket within the Help Desk application.
 
@@ -210,7 +241,7 @@ If the value column is not visible click on the Add column button and select Val
 
 ![Update values](assets/UpdateTable-DeepLink-2.png)
 
-### 6. Configure clean up Flow (Optional)
+### 7. Configure clean up Flow (Optional)
 
 1. In the HD_Ticket_Settings_01S table add a row for PurgeDays. Enter the numbers of days of data you would like to keep in Help Desk application. The HelpDeskCleanup Flow is schedule to    delete all tickets with a **Closed** status older than days specified in PurgeDays record. 
 
@@ -224,6 +255,6 @@ If the value column is not visible click on the Add column button and select Val
 
 ![Enable Flow](assets/UpdateTable-PurgeData-3.png)
 
-## 6. Configure PowerBI report
+## 8. Configure PowerBI report
 
-## 7. Troubleshooting
+## 9. Troubleshooting
