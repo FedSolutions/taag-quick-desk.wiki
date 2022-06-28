@@ -192,6 +192,8 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 3. From the **Build** tab, select the appropriate team and click **See All** link at bottom.
 
+![Select App](assets/DeployApp-ImportApp-1A.png)
+
 4. Clicking on the See all link will take you to following page where you can click on import button
 
 ![Import App](assets/DeployApp-ImportApp-4A.png)
