@@ -6,9 +6,9 @@
     - [Import the Admin app solution to Teams Dataverse](#3-import-admin-configuration-app)
     - [Import the Flows to Teams Dataverse](#4-import-the-flows-to-teams-dataverse)
     - [Configuration Settings](#5-configuration-settings)
-    - [Configuration optional cleanup Flow](#7-configure-cleanup-flow)
-    - [Configuration PowerBI report](#8-configure-powerBI-report)
-  - [Troubleshooting](#9-troubleshooting)
+    - [Configuration optional cleanup Flow](#6-configure-cleanup-flow)
+    - [Configuration PowerBI report](#7-configure-powerBI-report)
+  - [Troubleshooting](#8-troubleshooting)
 
 - - -
 
@@ -218,9 +218,27 @@ NOTE: if you do not see Power Apps in the side-rail, click on Apps and search fo
 
 ## 5. Configuration Settings
 
-There are configuration tables that need updated in order to run the Help Desk application. Setting up the deep linking is a manual process. The other configuration settings can be updated with the admin app. 
+There are configuration tables that need updated in order to run the Help Desk application. Setting up the deep linking is a manual process. The other configuration settings can be updated with the admin app.
 
-### 6. Configuring the deeplink value
+### Create SharePoint list for image storage
+
+There is a requirement to store images in SharePoint. This reduces the storage required in your Dataverse database. The following steps will help you create a list in SharePoint that can be used to store images.
+
+  1. Open PowerApps within Teams, click on Build tab and select Team where Help Desk app is deployed. 
+  2. Select Cloud Flows from left navigation
+     ![SharePoint List Flow](assets/Deploy-SPList-1.png)
+  3. Run the Flow called **CreateTicketAttachmentList**
+     ![Run Flow](assets/Deploy-SPList-2.png)
+  4. When prompted for SPOUrl enter the URL of SharePoint site where Help Desk app is deployed and click Run Flow. 
+     ![Run Flow](assets/Deploy-SPList-3.png)
+  5. Naviagte to the SharePoint site where Help Desk app is deployed and select view all site content and click on the **TicketAttachments** list. 
+  6. Click on the gear icon on top right of the screen and select **List Settings**.  
+     ![List Settings](assets/Deploy-SPList-4.png)
+  7. Click on the **Advanced settings** link from the list settings page.
+     ![Advanced List Settings](assets/Deploy-SPList-5.png)
+  8. Update the item level security to the following settings and click OK. 
+     ![Advanced List Settings](assets/Deploy-SPList-6.png)
+### Configuring the deeplink value
 
 In the HD_Ticket_Settings_01S table add a row for DeepLink in Teams. This is required for DeepLink from Teams post to ticket within the Help Desk application.
 
@@ -242,7 +260,7 @@ If the value column is not visible click on the Add column button and select Val
 
 ![Update values](assets/UpdateTable-DeepLink-2.png)
 
-## 7. Configure cleanup Flow
+## 6. Configure cleanup Flow
 
 This Flow is optional to deploy and designed to purge data from the Help Desk ticket and comments dataverse tables to conserve space. You may want to take a [backup](https://docs.microsoft.com/en-us/power-platform/admin/backup-restore-environments) or [export] old data prior to running this Flow. 
 
@@ -258,6 +276,6 @@ This Flow is optional to deploy and designed to purge data from the Help Desk ti
 
 ![Enable Flow](assets/UpdateTable-PurgeData-3.png)
 
-## 8. Configure PowerBI report
+## 7. Configure PowerBI report
 
-## 9. Troubleshooting
+## 8. Troubleshooting
